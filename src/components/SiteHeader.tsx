@@ -10,10 +10,10 @@ import { announce, stopSpeaking } from "@/lib/speech";
 import type { Speed } from "@/lib/sound";
 
 const NAV = [
-  { href: "/", label: "Hear a graph" },
-  { href: "/lessons", label: "Lessons" },
-  { href: "/practice", label: "Practice" },
-  { href: "/teachers", label: "For teachers" },
+  { href: "/", label: "Hear a graph", short: "Hear" },
+  { href: "/lessons", label: "Lessons", short: "Lessons" },
+  { href: "/practice", label: "Practice", short: "Practice" },
+  { href: "/teachers", label: "For teachers", short: "Teachers" },
 ];
 
 export default function SiteHeader() {
@@ -37,7 +37,7 @@ export default function SiteHeader() {
           Hearboard
         </Link>
         <nav aria-label="Main" className="order-3 w-full md:order-none md:w-auto">
-          <ul className="-mx-2 flex gap-x-1 overflow-x-auto px-2 pb-1 md:mx-0 md:px-0 md:pb-0">
+          <ul className="-mx-2 flex flex-wrap justify-between md:mx-0 md:justify-start md:gap-x-1">
             {NAV.map((n) => {
               const current = n.href === "/" ? path === "/" : path.startsWith(n.href);
               return (
@@ -45,9 +45,10 @@ export default function SiteHeader() {
                   <Link
                     href={n.href}
                     aria-current={current ? "page" : undefined}
-                    className={`block whitespace-nowrap rounded-lg px-3 py-1.5 font-semibold ${current ? "bg-chalk text-ink" : "text-chalk hover:bg-white/10"}`}
+                    className={`block whitespace-nowrap rounded-lg px-2 py-1.5 font-semibold md:px-3 ${current ? "bg-chalk text-ink" : "text-chalk hover:bg-white/10"}`}
                   >
-                    {n.label}
+                    <span className="md:hidden">{n.short}</span>
+                    <span className="hidden md:inline">{n.label}</span>
                   </Link>
                 </li>
               );

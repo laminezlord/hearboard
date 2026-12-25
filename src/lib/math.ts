@@ -107,7 +107,28 @@ export function parse(input: string): Parsed {
   const expr = node
     .toString({ implicit: "hide" })
     .replace(/\s+/g, (m: string, off: number, str: string) => (/[a-z]/.test(str[off - 1] ?? "") && /[a-z]/.test(str[off + m.length] ?? "") ? " " : ""));
-  return { ok: true, expr, pretty: prettify(node), spoken: toSpeech(node), fn, node };
+  return { ok: true, expr, pretty: prettify(hideTimes(node)), spoken: toSpeech(node), fn, node };
+}
+
+/**
+ * Write multiplication the way a textbook does: 2 * x becomes 2x, and x * (x - 1) becomes x(x - 1).
+ * Anything that could be misread, like x^4 * x or x / 2 * x, keeps its times sign.
+ * Only for the screen: speech keeps "times", which is clearer by ear.
+ */
+function hideTimes(root: MathNode): MathNode {
+  return root.transform((node) => {
+    if (node.type !== "OperatorNode") return node;
+    const { op, args, implicit } = node as unknown as { op: string; args: MathNode[]; implicit: boolean };
+    if (op !== "*" || implicit || args.length !== 2) return node;
+    const [a, b] = args;
+    const power = b as unknown as { op?: string; args?: MathNode[] };
+    const head = b.type === "OperatorNode" && power.op === "^" && power.args ? power.args[0] : b;
+    const minus = a as unknown as { fn?: string; args?: MathNode[] };
+    const size = a.type === "OperatorNode" && minus.fn === "unaryMinus" && minus.args ? minus.args[0] : a;
+    const number = size.type === "ConstantNode" && ["SymbolNode", "FunctionNode", "ParenthesisNode"].includes(head.type);
+    const bracket = a.type === "SymbolNode" && (a as unknown as { name: string }).name === "x" && head.type === "ParenthesisNode";
+    return number || bracket ? new math.OperatorNode("*", "multiply", args, true) : node;
+  });
 }
 
 /** Display text: x^2 - 4 becomes x² − 4 */
@@ -117,12 +138,13 @@ export function prettify(node: MathNode): string {
     .replace(/\s*\^\s*2(?![\d.])/g, "²")
     .replace(/\s*\^\s*3(?![\d.])/g, "³")
     .replace(/\s*\^\s*/g, "^")
-    .replace(/(\d)\s+(?=[a-z(])/g, "$1")
+    .replace(/(\d)\s+(?![a-z]+\d*\()(?=[a-z(])/g, "$1")
     .replace(/\)\s+\(/g, ")(")
+    .replace(/x\s+\(/g, "x(")
     .replace(/\s*\*\s*/g, " × ")
-    .replace(/\bpi\b/g, "π")
+    .replace(/(?<![a-z])pi\b/g, "π")
     .replace(/sqrt/g, "√")
-    .replace(/\blog\(/g, "ln(")
+    .replace(/(?<![a-z])log\(/g, "ln(")
     .replace(/-/g, "−");
   return s;
 }

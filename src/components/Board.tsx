@@ -157,7 +157,7 @@ export default function Board({ curve, fn, playX, cursorX, onCursor, onScrub, on
 
   return (
     <div
-      className={`board-frame relative w-full p-2 ${compact ? "aspect-[16/10]" : "aspect-square sm:aspect-[16/10]"}`}
+      className={`board-frame relative w-full p-2 ${compact ? "aspect-[16/10]" : "aspect-square sm:aspect-[16/10] lg:min-h-64 lg:max-h-[calc(100svh-16.5rem)]"}`}
       data-view={`${view.xmin},${view.xmax},${view.ymin},${view.ymax}`}
     >
       <div ref={wrap} className="relative h-full w-full">
