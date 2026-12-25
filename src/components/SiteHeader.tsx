@@ -31,9 +31,9 @@ export default function SiteHeader() {
 
   return (
     <header className="relative z-20 border-b border-white/10 bg-board-deep/70">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1.5 gap-y-2 px-5 py-3 md:gap-x-6">
         <Link href="/" className="flex items-center gap-2.5 rounded-lg text-xl font-extrabold tracking-tight">
-          <Logo className="h-9 w-9" />
+          <Logo className="h-8 w-8 md:h-9 md:w-9" />
           Hearboard
         </Link>
         <nav aria-label="Main" className="order-3 w-full md:order-none md:w-auto">
@@ -54,10 +54,10 @@ export default function SiteHeader() {
             })}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 md:gap-2">
           <button type="button" className="btn btn-quiet" aria-pressed={s.voice} onClick={toggleVoice}>
             <SpeakerIcon on={s.voice} />
-            App voice {s.voice ? "on" : "off"}
+            <span className="max-md:sr-only">App voice {s.voice ? "on" : "off"}</span>
             <span className="sr-only">. Turn this off if you use a screen reader.</span>
           </button>
           <button type="button" className="btn btn-quiet" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>

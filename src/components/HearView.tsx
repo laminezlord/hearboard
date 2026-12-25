@@ -262,6 +262,9 @@ export default function HearView() {
             </p>
           </div>
 
+          {/* On small screens Play sits here, so it shows without scrolling. */}
+          {curve && good && <PlayButton player={player} className="w-full lg:hidden" />}
+
           {set.length > 0 && (
             <nav aria-label="Graphs from your teacher" className="rounded-xl border-2 border-turn/60 p-4">
               <p className="font-bold">
@@ -302,7 +305,7 @@ export default function HearView() {
                 onScrub={player.scrub}
               />
               <div className="flex flex-wrap items-center gap-2">
-                <PlayButton player={player} />
+                <PlayButton player={player} className="hidden lg:inline-flex" />
                 <button type="button" className="btn" onClick={player.describe} aria-keyshortcuts="D">
                   Describe it
                 </button>

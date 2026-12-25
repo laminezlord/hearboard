@@ -5,11 +5,21 @@ import { engine } from "@/lib/sound";
 import { PlayIcon, StopIcon } from "./Icons";
 import type { Player } from "./usePlayer";
 
-export function PlayButton({ player, label = "Play the graph", big = true }: { player: Player; label?: string; big?: boolean }) {
+export function PlayButton({
+  player,
+  label = "Play the graph",
+  big = true,
+  className = "",
+}: {
+  player: Player;
+  label?: string;
+  big?: boolean;
+  className?: string;
+}) {
   return (
     <button
       type="button"
-      className={`btn btn-primary ${big ? "min-h-14 px-6 text-xl" : ""}`}
+      className={`btn btn-primary ${big ? "min-h-14 px-6 text-xl" : ""} ${className}`}
       onClick={() => player.toggle()}
       aria-keyshortcuts="Space"
     >

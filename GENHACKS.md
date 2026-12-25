@@ -31,7 +31,7 @@ Hearboard turns any graph of y in terms of x into sound.
   - A smooth tone means above zero. A buzzy tone means below zero.
   - A bell rings wherever the graph crosses zero. A low or high knock marks each turning point. A click marks the y-axis.
 - **Explore it.** The arrow keys, a mouse or a finger move along the curve. Hearboard stops at every root and turning point and reads out each point, like "x negative 2, y 0, crosses zero". Shortcuts jump straight to the next root (R) or turning point (T).
-- **Describe it.** Press D for a plain description, for example: "A U-shaped curve, called a parabola. It crosses zero 2 times, at x equals negative 2 and 2. A low turning point at x equals 0, where y is negative 4." Hearboard works this out from the maths itself, so it's always correct and needs no AI or internet.
+- **Describe it.** Press D for a plain description, for example: "A U-shaped curve, called a parabola. It crosses zero 2 times, at x equals negative 2 and 2. A low turning point at x equals 0, where y is negative 4." Hearboard works this out from the maths itself, not from an AI guess.
 - **Lessons.** Five short lessons that read themselves out: the sound key, slope, roots, parabolas, and sine waves.
 - **Ear practice.** A mystery graph plays and you pick the equation, count the bells, or say which way a line goes. The picture stays hidden until you answer.
 - **For teachers.** Make a set of graphs and send one link on WhatsApp; it opens on the student's phone, ready to play. Save any graph's sound as a WAV file. Or snap a worksheet and AI (Gemini) finds the equations. The teacher checks them before they're added.
