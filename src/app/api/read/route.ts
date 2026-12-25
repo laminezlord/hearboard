@@ -6,7 +6,7 @@ import { parse } from "@/lib/math";
   If one model is busy, out of free quota or missing, the next one is tried.
 */
 
-const DEFAULT_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest", "gemini-2.0-flash"];
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"];
 
 const PROMPT = `You are helping a teacher of blind students. Find every equation in this image that defines y as a function of x
 (for example "y = x² − 4", "f(x) = 2x + 1", "y = sin x"). For each one, give:
