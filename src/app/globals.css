@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+/*
+  Hearboard: the chalkboard you can hear.
+  Colours come from a school chalkboard: board green, white chalk, yellow and pink chalk.
+  Type is Atkinson Hyperlegible, made by the Braille Institute for readers with low vision.
+*/
+
+:root {
+  --board: #133b35;
+  --board-deep: #0d2b26;
+  --board-raise: #18463f;
+  --grid: rgb(243 245 239 / 0.13);
+  --chalk: #f3f5ef;
+  --chalk-dim: #b6c8c1;
+  --curve: #ffd84d;
+  --root: #ff9ebb;
+  --turn: #8fd3ff;
+  --ink: #0f241f;
+  --danger: #ffb4a8;
+  --good: #a6f0b5;
+}
+
+:root[data-contrast="high"] {
+  --board: #000000;
+  --board-deep: #000000;
+  --board-raise: #141414;
+  --grid: rgb(255 255 255 / 0.28);
+  --chalk: #ffffff;
+  --chalk-dim: #e8e8e8;
+  --curve: #ffe500;
+  --root: #ff7ab0;
+  --turn: #66ccff;
+  --ink: #000000;
+}
+
+@theme inline {
+  --color-board: var(--board);
+  --color-board-deep: var(--board-deep);
+  --color-board-raise: var(--board-raise);
+  --color-chalk: var(--chalk);
+  --color-chalk-dim: var(--chalk-dim);
+  --color-curve: var(--curve);
+  --color-root: var(--root);
+  --color-turn: var(--turn);
+  --color-ink: var(--ink);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  font-size: 112.5%;
+  background: var(--board-deep);
+  color-scheme: dark;
+}
+:root[data-text="big"] {
+  font-size: 137.5%;
+}
+
+body {
+  background: var(--board);
+  color: var(--chalk);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faint chalk dust on the board. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background:
+    radial-gradient(1200px 500px at 12% -10%, rgb(255 255 255 / 0.05), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgb(255 255 255 / 0.04), transparent 60%);
+}
+:root[data-contrast="high"] body::before {
+  display: none;
+}
+
+::selection {
+  background: var(--curve);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--curve);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 2px solid var(--chalk);
+  color: var(--chalk);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    color 120ms,
+    transform 80ms;
+  text-align: center;
+}
+.btn:hover {
+  background: rgb(243 245 239 / 0.1);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--curve);
+  border-color: var(--curve);
+  color: var(--ink);
+}
+.btn-primary:hover {
+  background: #ffe27a;
+}
+:root[data-contrast="high"] .btn-primary:hover {
+  background: #fff176;
+}
+.btn-primary:focus-visible {
+  outline-color: var(--chalk);
+}
+.btn-quiet {
+  border-color: transparent;
+  padding-inline: 0.6rem;
+}
+.btn[aria-pressed="true"] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--chalk-dim);
+  background: var(--board-deep);
+  color: var(--chalk);
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+}
+.field:focus-visible {
+  border-color: var(--curve);
+  outline-offset: 2px;
+}
+.field::placeholder {
+  color: var(--chalk-dim);
+  opacity: 0.8;
+}
+
+}
+
+/* A keyboard key drawn in chalk. */
+.keycap {
+  display: inline-block;
+  padding: 0 0.32em 0.04em;
+  margin: 0 0.04em;
+  border: 0.07em solid currentColor;
+  border-bottom-width: 0.16em;
+  border-radius: 0.18em;
+  line-height: 1.05;
+}
+kbd.k {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.05em 0.45em;
+  border: 1.5px solid var(--chalk-dim);
+  border-bottom-width: 3px;
+  border-radius: 0.4em;
+  white-space: nowrap;
+}
+
+.board-frame {
+  border-radius: 1.25rem;
+  background: var(--board-deep);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.06),
+    0 1px 0 rgb(255 255 255 / 0.05);
+}
+:root[data-contrast="high"] .board-frame {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.chalk-rule {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--chalk-dim), transparent);
+  opacity: 0.45;
+}
+
+.only-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .only-touch {
+    display: inline;
+  }
+  .only-keys {
+    display: none;
+  }
+}
+
+@keyframes ring {
+  from {
+    r: 8;
+    opacity: 0.7;
+  }
+  to {
+    r: 34;
+    opacity: 0;
+  }
+}
+.sound-ring {
+  animation: ring 900ms ease-out infinite;
+}
+.sound-ring.delay {
+  animation-delay: 450ms;
+}
+
+@keyframes listening {
+  50% {
+    box-shadow: 0 0 0 10px rgb(255 158 187 / 0.25);
+  }
+}
+.is-listening {
+  animation: listening 1.1s ease-in-out infinite;
+  border-color: var(--root) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-ring,
+  .is-listening {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
